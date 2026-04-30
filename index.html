@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurador de Contratos DMS · Andreani</title>
+    <link rel="stylesheet" href="css/andreani.css">
+</head>
+<body>
+    <!-- Header Andreani -->
+    <header class="andreani-header">
+        <div class="header-left">
+            <div class="andreani-logo">
+                <span class="logo-icon">📦</span>
+                <span class="logo-text">ANDREANI</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="header-tag">Configurador de Contratos DMS</span>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-container">
+        <div class="page-title-section">
+            <h1>Alta de Contrato Comercial</h1>
+            <p class="subtitle">Complete el formulario para generar el archivo normalizado de configuración DMS</p>
+        </div>
+
+        <form id="formContrato" class="andreani-form">
+            <!-- Sección 1: Datos del Contrato -->
+            <div class="form-card">
+                <div class="card-header">
+                    <span class="card-icon">📋</span>
+                    <h2>Datos del Contrato</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="codigoContrato" class="obligatorio">
+                                <span class="tooltip-trigger">
+                                    Código Contrato ERP
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltip-text">Código de 9 dígitos que representa al contrato de Servicio en el ERP (35xxxxxxx)</span>
+                                </span>
+                            </label>
+                            <input type="text" id="codigoContrato" maxlength="9" placeholder="351003687" required>
+                            <span id="errorCodigo" class="error-msg"></span>
+                            <small>9 dígitos, comienza con 35</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="descripcionContrato" class="obligatorio">
+                                <span class="tooltip-trigger">
+                                    Descripción Contrato
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltip-text">Texto libre para representar al contrato de servicio administrativamente</span>
+                                </span>
+                            </label>
+                            <input type="text" id="descripcionContrato" placeholder="DISTRIBUCION BIGGER" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="codigoSolicitante" class="obligatorio">
+                                <span class="tooltip-trigger">
+                                    Código Solicitante ERP
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltip-text">Número de Solicitante (o Número de Cuenta SAP): dato obligatorio de 6 dígitos. Encontrarlo en CRM o informes de facturación.</span>
+                                </span>
+                            </label>
+                            <input type="text" id="codigoSolicitante" placeholder="124033" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientName" class="obligatorio">
+                                <span class="tooltip-trigger">
+                                    Nombre del Cliente
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltip-text">Razón Social del cliente en SAP</span>
+                                </span>
+                            </label>
+                            <input type="text" id="clientName" placeholder="CARLOS CARELLO Y CIA SRL" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 2: Configuración Comercial -->
+            <div class="form-card">
+                <div class="card-header">
+                    <span class="card-icon">⚙️</span>
+                    <h2>Configuración Comercial</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipoEnvio" class="obligatorio">
+                                <span class="tooltip-trigger">
+                                    Tipo de Envío
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltip-text">Seleccionar de la lista</span>
+                                </span>
+                            </label>
+                            <select id="tipoEnvio" required>
+                                <option value="">Seleccionar...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipoEntrega" class="obligatorio">
+                                <span class="tooltip-trigger">
+                                    Tipo de Entrega
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltip-text">Seleccionar de la lista</span>
+                                </span>
+                            </label>
+                            <select id="tipoEntrega" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="Domicilio">Domicilio</option>
+                                <option value="Sucursal">Sucursal</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sla" class="obligatorio">
+                                <span class="tooltip-trigger">
+                                    SLA
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltip-text">Seleccionar de la lista</span>
+                                </span>
+                            </label>
+                            <select id="sla" required>
+                                <option value="">Seleccionar...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="condicionEntrega">
+                                <span class="tooltip-trigger">
+                                    Condición de Entrega
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltip-text">Texto libre para representar condiciones de entrega acordadas</span>
+                                </span>
+                            </label>
+                            <input type="text" id="condicionEntrega" placeholder="Texto libre...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 3: Logística y Formulario Mobile -->
+            <div class="form-card">
+                <div class="card-header">
+                    <span class="card-icon">🚚</span>
+                    <h2>Logística y Formulario Mobile</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="logistica" class="obligatorio">Logística Solicitada</label>
+                            <select id="logistica" required>
+                                <option value="">Seleccionar...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="continente" class="obligatorio">Continente</label>
+                            <select id="continente" required>
+                                <option value="">Seleccionar...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="formMobile" class="obligatorio">Formulario Mobile B2B</label>
+                            <select id="formMobile" required>
+                                <option value="">Seleccionar...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nombreContratoDMS">Nombre Contrato DMS</label>
+                            <input type="text" id="nombreContratoDMS" class="readonly-field" readonly placeholder="Se genera automáticamente...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 4: Permisos -->
+            <div class="form-card">
+                <div class="card-header">
+                    <span class="card-icon">🔐</span>
+                    <h2>Permisos del Contrato</h2>
+                </div>
+                <div class="card-body">
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="allowRescue" checked>
+                            <span class="tooltip-trigger">
+                                ¿Permite Rescate?
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">True = SI / False = NO</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="allowWithdraw">
+                            <span class="tooltip-trigger">
+                                ¿Permite retiro parcial de valores? (GC)
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">True = SI / False = NO</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="obligatoryGauge">
+                            <span class="tooltip-trigger">
+                                Aforo Obligatorio
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">True = SI / False = NO</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="allowPartialDelivery" checked>
+                            <span class="tooltip-trigger">
+                                Permite Entrega Parcial
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">True = SI / False = NO</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="isCentralizedReturn" checked>
+                            <span class="tooltip-trigger">
+                                Devolución Centralizada
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">True = SI / False = NO</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="hasCollection">
+                            <span class="tooltip-trigger">
+                                ¿Tiene gestión cobranza?
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">True = SI / False = NO</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="allowPrint" checked>
+                            <span class="tooltip-trigger">
+                                ¿Permite imprimir comprobante de entrega?
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">True = SI / False = NO</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="esRecambio">
+                            <span class="tooltip-trigger">
+                                ¿Es recambio?
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">True = SI / False = NO</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="form-row" style="margin-top: 15px;">
+                        <div class="form-group">
+                            <label for="deliveryNote">
+                                <span class="tooltip-trigger">
+                                    ¿Usa remito?
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltip-text">True = SI / False = NO</span>
+                                </span>
+                            </label>
+                            <select id="deliveryNote">
+                                <option value="SIN_REMITO">SIN_REMITO</option>
+                                <option value="CON_REMITO">CON_REMITO</option>
+                                <option value="DIGITALIZADO">DIGITALIZADO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 5: Direcciones Obligatorias -->
+            <div class="form-card">
+                <div class="card-header">
+                    <span class="card-icon">📍</span>
+                    <h2>Direcciones</h2>
+                </div>
+                <div class="card-body" id="seccionDirecciones">
+                    <!-- Se generan dinámicamente con JS -->
+                </div>
+            </div>
+
+            <!-- Botón de descarga -->
+            <div class="form-actions">
+                <button type="button" id="btnDescargar" class="btn-descargar">
+                    📥 Generar y Descargar Excel Normalizado
+                </button>
+                <p class="action-hint">El archivo descargado contendrá solo los datos normalizados (sin la hoja Formulario)</p>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="andreani-footer">
+        <p>Configurador de Contratos DMS · Andreani © 2026 · Prototipo v1.0</p>
+    </footer>
+
+    <!-- Dependencias -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="js/referencias.js"></script>
+    <script src="js/logica.js"></script>
+    <script src="js/generador.js"></script>
+</body>
+</html>
